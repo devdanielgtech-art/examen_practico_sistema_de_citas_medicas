@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mt-4">Sistema de Citas Médicas de Daniel Quispe Gutierrez</h1>
+<h2 class="mt-4">Agenda de Citas programadas</h2>
+
+<a href="/create" class="btn btn-success mb-3">Agendar Nueva Cita</a>
+
+<div class="row">
+    {% for item in citas %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                {{ item.mascota }}
+            </div>
+            <div class="card-body">
+                <p><strong>Propietario:</strong> {{ item.propietario }}</p>
+                <p><strong>Especie:</strong> {{ item.especie }}</p>
+                <p><strong>Fecha:</strong> {{ item.fecha }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="/edit/{{ item.id }}" class="btn btn-warning btn-sm">Modificar</a>
+                <a href="/delete/{{ item.id }}" class="btn btn-danger btn-sm" 
+                   onclick="return confirm('¿Cancelar esta cita?')">Cancelar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if citas|length == 0 %}
+<div class="alert alert-info">No hay citas registradas.</div>
+{% endif %}
+
+{% endblock %}
