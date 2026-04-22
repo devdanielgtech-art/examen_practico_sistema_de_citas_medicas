@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mt-4">Nueva Cita</h2>
+
+<form action="/save" method="post">
+    <div class="mb-3">
+        <label class="form-label">Mascota</label>
+        <input type="text" class="form-control" name="mascota" placeholder="Nombre de la mascota" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Propietario</label>
+        <input type="text" class="form-control" name="propietario" placeholder="Nombre del dueño" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Especie</label>
+        <input type="text" class="form-control" name="especie" placeholder="Perro, Gato, Ave, Pez,Hamster,Tarantula" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="datetime-local" class="form-control" name="fecha" placeholder="Fecha y hora de la cita" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="/" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
